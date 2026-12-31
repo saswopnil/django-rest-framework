@@ -39,8 +39,9 @@ Here's a basic `ModelSerializer` that we can use for creating or updating instan
     class CustomerReportSerializer(serializers.ModelSerializer):
         class Meta:
             model = CustomerReportRecord
+            fields = ['id', 'time_raised', 'reference', 'description']
 
-If we open up the Django shell using `manage.py shell` we can now
+To see which validators REST framework generates, open the Django shell with `manage.py shell` and inspect the serializer.
 
     >>> from project.example.serializers import CustomerReportSerializer
     >>> serializer = CustomerReportSerializer()
@@ -48,8 +49,8 @@ If we open up the Django shell using `manage.py shell` we can now
     CustomerReportSerializer():
         id = IntegerField(label='ID', read_only=True)
         time_raised = DateTimeField(read_only=True)
-        reference = CharField(max_length=20, validators=[UniqueValidator(queryset=CustomerReportRecord.objects.all())])
-        description = CharField(style={'type': 'textarea'})
+        reference = CharField(max_length=20, validators=[<UniqueValidator(queryset=CustomerReportRecord.objects.all())>])
+        description = CharField(style={'base_template': 'textarea.html'})
 
 The interesting bit here is the `reference` field. We can see that the uniqueness constraint is being explicitly enforced by a validator on the serializer field.
 
